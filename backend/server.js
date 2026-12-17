@@ -34,6 +34,8 @@ const upload = multer({
 
 const productSchema = new mongoose.Schema({}, { strict: false, timestamps: true, collection: 'products' })
 const Product = mongoose.model('Product', productSchema)
+const defaultSeller = { name: 'Leo Rodriguez', initials: 'LR' }
+const defaultWhatsapp = '5493544410053'
 
 function normalizeProduct(product) {
   const value = product.toObject ? product.toObject() : { ...product }
@@ -102,7 +104,11 @@ app.get('/api/vehicles/:id', requireDatabase, async (request, response) => {
 
 app.post('/api/products', requireDatabase, requireAuth, async (request, response) => {
   try {
-    const product = await Product.create(request.body)
+    const product = await Product.create({
+      ...request.body,
+      whatsapp: defaultWhatsapp,
+      seller: defaultSeller,
+    })
     response.status(201).json(normalizeProduct(product))
   } catch (error) {
     response.status(400).json({ message: 'No se pudo crear el anuncio', error: error.message })
@@ -118,9 +124,14 @@ app.post('/api/uploads', requireAuth, upload.array('images', 10), (request, resp
 
 app.put('/api/products/:id', requireDatabase, requireAuth, async (request, response) => {
   try {
-    let product = await Product.findOneAndUpdate({ id: request.params.id }, request.body, { new: true, runValidators: false })
+    const productData = {
+      ...request.body,
+      whatsapp: defaultWhatsapp,
+      seller: defaultSeller,
+    }
+    let product = await Product.findOneAndUpdate({ id: request.params.id }, productData, { new: true, runValidators: false })
     if (!product && mongoose.isValidObjectId(request.params.id)) {
-      product = await Product.findByIdAndUpdate(request.params.id, request.body, { new: true, runValidators: false })
+      product = await Product.findByIdAndUpdate(request.params.id, productData, { new: true, runValidators: false })
     }
     if (!product) return response.status(404).json({ message: 'Vehículo no encontrado' })
     response.json(normalizeProduct(product))
