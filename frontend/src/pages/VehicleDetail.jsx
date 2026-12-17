@@ -110,7 +110,7 @@ export default function VehicleDetail() {
             </a>
             {instagramPostUrl ? (
               <a className="instagram-link" href={instagramPostUrl} target="_blank" rel="noopener noreferrer">
-                <Camera /> Ver publicación en Instagram
+                <Camera /> Ver perfil de Instagram
               </a>
             ) : (
               <a className="instagram-link" href={instagramProfileUrl} target="_blank" rel="noopener noreferrer">
