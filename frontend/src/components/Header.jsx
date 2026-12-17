@@ -17,9 +17,9 @@ export default function Header() {
       </button>
       <nav className={open ? 'nav open' : 'nav'}>
         <Link to="/" onClick={closeMenu}>Inicio</Link>
-        <a href="/#catalogo" onClick={closeMenu}>Vehículos</a>
-        <a href="/#nosotros" onClick={closeMenu}>Nosotros</a>
-        <a href="/#contacto" onClick={closeMenu}>Contacto</a>
+        <Link to="/#catalogo" onClick={closeMenu}>Vehículos</Link>
+        <Link to="/#nosotros" onClick={closeMenu}>Nosotros</Link>
+        <Link to="/#contacto" onClick={closeMenu}>Contacto</Link>
         <Link to="/admin" onClick={closeMenu}>Admin</Link>
       </nav>
     </header>
