@@ -16,7 +16,7 @@ export default function Home() {
       .catch(() => setVehicles([]))
   }, [])
 
-  const filtered = useMemo(() => vehicles.filter((vehicle) => {
+  const filtered = useMemo(() => vehicles.filter((vehicle) => (vehicle.status || 'Publicado') !== 'Vendido').filter((vehicle) => {
     const matchesType = filter === 'Todos' || vehicle.type === filter
     const matchesQuery = `${vehicle.name} ${vehicle.type}`.toLowerCase().includes(query.toLowerCase())
     return matchesType && matchesQuery
