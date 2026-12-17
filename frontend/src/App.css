@@ -123,7 +123,7 @@ footer p:last-child { text-align: right; }
 .detail-specs strong { font-size: 13px; }
 .detail-description { border-bottom: 1px solid #dedbd4; padding: 22px 0 18px; }
 .detail-info h2 { font-family: 'Rodar Ethnocentric'; font-size: 15px; margin: 0 0 10px; }
-.description { color: #666; line-height: 1.65; margin: 0; font-size: 13px; }
+.description { color: #666; line-height: 1.65; margin: 0; font-size: 13px; white-space: normal; }
 .detail-contact { padding-top: 18px; }
 .seller { display: flex; align-items: center; gap: 12px; background: #f5f3ef; padding: 12px; margin: 0 0 10px; }
 .seller-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--ink); color: white; display: grid; place-items: center; font-size: 12px; }

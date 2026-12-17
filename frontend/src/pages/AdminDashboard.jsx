@@ -14,10 +14,7 @@ const emptyForm = {
   km: '',
   transmission: '',
   fuel: '',
-  whatsapp: '',
   description: '',
-  sellerName: '',
-  sellerInitials: '',
   location: '',
   instagramProfileUrl: '',
   instagramPostUrl: '',
@@ -77,10 +74,7 @@ export default function AdminDashboard() {
       km: vehicle.km || '',
       transmission: vehicle.transmission || '',
       fuel: vehicle.fuel || '',
-      whatsapp: vehicle.whatsapp || '',
       description: vehicle.description || '',
-      sellerName: vehicle.seller?.name || '',
-      sellerInitials: vehicle.seller?.initials || '',
       location: vehicle.location || '',
       instagramProfileUrl: vehicle.instagramProfileUrl || '',
       instagramPostUrl: vehicle.instagramPostUrl || '',
@@ -139,10 +133,10 @@ export default function AdminDashboard() {
       km: form.km,
       transmission: form.transmission,
       fuel: form.fuel,
-      whatsapp: form.whatsapp,
+      whatsapp: '5493544410053',
       description: form.description,
       images: [...urlImages, ...localImages],
-      seller: { name: form.sellerName, initials: form.sellerInitials },
+      seller: { name: 'Leo Rodriguez', initials: 'LR' },
       location: form.location,
       instagramProfileUrl: form.instagramProfileUrl,
       instagramPostUrl: form.instagramPostUrl,
@@ -210,9 +204,6 @@ export default function AdminDashboard() {
           <label>Kilometraje<input value={form.km} onChange={(event) => update('km', event.target.value)} /></label>
           <label>Transmisión<input value={form.transmission} onChange={(event) => update('transmission', event.target.value)} /></label>
           <label>Combustible<input value={form.fuel} onChange={(event) => update('fuel', event.target.value)} /></label>
-          <label>WhatsApp (solo números)<input value={form.whatsapp} onChange={(event) => update('whatsapp', event.target.value)} /></label>
-          <label>Vendedor<input value={form.sellerName} onChange={(event) => update('sellerName', event.target.value)} /></label>
-          <label>Iniciales<input value={form.sellerInitials} onChange={(event) => update('sellerInitials', event.target.value)} /></label>
           <label>Ubicación<input value={form.location} onChange={(event) => update('location', event.target.value)} placeholder="Villa Dolores - Córdoba" /></label>
           <label className="admin-full">Perfil de Instagram<input type="url" value={form.instagramProfileUrl} onChange={(event) => update('instagramProfileUrl', event.target.value)} placeholder="https://www.instagram.com/..." /></label>
           <label className="admin-full">Publicación de Instagram (opcional)<input type="url" value={form.instagramPostUrl} onChange={(event) => update('instagramPostUrl', event.target.value)} placeholder="https://www.instagram.com/p/... o /reel/..." /></label>

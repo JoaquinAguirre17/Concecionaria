@@ -90,7 +90,14 @@ export default function VehicleDetail() {
           </div>
           <div className="detail-description">
             <h2>Acerca de esta unidad</h2>
-            <p className="description">{vehicle.description}</p>
+            <p className="description">
+              {(vehicle.description || '').split(/\r?\n/).map((line, index) => (
+                <span key={`${line}-${index}`}>
+                  {line || '\u00a0'}
+                  {index < (vehicle.description || '').split(/\r?\n/).length - 1 && <br />}
+                </span>
+              ))}
+            </p>
           </div>
           <div className="detail-contact">
             <div className="seller">
