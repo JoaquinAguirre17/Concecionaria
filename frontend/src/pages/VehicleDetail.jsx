@@ -51,26 +51,6 @@ export default function VehicleDetail() {
             <Carousel images={vehicle.images} title={vehicle.name} />
           </div>
           <p className="gallery-caption">Imágenes referenciales · Consultá disponibilidad con Rodar</p>
-          {instagramEmbedUrl && (
-            <section className="instagram-preview">
-              <div className="instagram-preview-heading">
-                <div>
-                  <p className="eyebrow dark">Desde Instagram</p>
-                  <h2>Publicación del vehículo</h2>
-                </div>
-                <a href={instagramPostUrl} target="_blank" rel="noopener noreferrer">
-                  Abrir publicación
-                </a>
-              </div>
-              <iframe
-                src={instagramEmbedUrl}
-                title={`Publicación de Instagram de ${vehicle.name}`}
-                loading="lazy"
-                allowtransparency="true"
-                allow="encrypted-media"
-              />
-            </section>
-          )}
         </section>
         <div className="detail-info">
           <div className="detail-status">
@@ -119,6 +99,26 @@ export default function VehicleDetail() {
             )}
           </div>
         </div>
+        {instagramEmbedUrl && (
+          <section className="instagram-preview">
+            <div className="instagram-preview-heading">
+              <div>
+                <p className="eyebrow dark">Desde Instagram</p>
+                <h2>Publicación del vehículo</h2>
+              </div>
+              <a href={instagramPostUrl} target="_blank" rel="noopener noreferrer">
+                Abrir publicación
+              </a>
+            </div>
+            <iframe
+              src={instagramEmbedUrl}
+              title={`Publicación de Instagram de ${vehicle.name}`}
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media"
+            />
+          </section>
+        )}
       </div>
     </main>
   )
